@@ -21,18 +21,56 @@ function getCompleteUrl(): string {
   const base = `${window.location.origin}/`;
   return isCampaignN1() ? `${base}?T-source=${CAMPAIGN_N1}` : base;
 }
+// El CRM espera la clave `ipPublic` (no `ip`); incluye validación anti-spam y cooldown de 60s por sesión.
+
+const LAST_LEAD_KEY = "mi_last_lead";
+const DUPLICATE_COOLDOWN_MS = 60_000;
+
+function isRecentlySubmitted(phone: string): boolean {
+  try {
+    const raw = sessionStorage.getItem(LAST_LEAD_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw) as { phone?: string; ts?: number };
+    return (
+      parsed.phone === phone &&
+      typeof parsed.ts === "number" &&
+      Date.now() - parsed.ts < DUPLICATE_COOLDOWN_MS
+    );
+  } catch {
+    return false;
+  }
+}
+
+function markSubmitted(phone: string): void {
+  try {
+    sessionStorage.setItem(
+      LAST_LEAD_KEY,
+      JSON.stringify({ phone, ts: Date.now() }),
+    );
+  } catch {
+    // Almacenamiento bloqueado: se omite el cooldown.
+  }
+}
 
 export async function sendLead(data: LeadData): Promise<LeadResult> {
+  if (isRecentlySubmitted(data.phone)) {
+    return {
+      ok: false,
+      message: "Ya enviaste una solicitud con este número. Intenta en unos momentos.",
+    };
+  }
+
   try {
     const ip = await getClientIp();
     const queueId = isCampaignN1() ? QUEUE_N1 : QUEUE_PRINCIPAL;
 
     await axios.post(
       "https://crm.develz.com:4004/call-me",
-      { queueId, number: data.phone, ip },
+      { queueId, number: data.phone, ipPublic: ip },
       { headers: { "X-URL-Complete": getCompleteUrl() } },
     );
 
+    markSubmitted(data.phone);
     return { ok: true };
   } catch (error) {
     const status = axios.isAxiosError(error)
@@ -48,5 +86,5 @@ export async function sendLead(data: LeadData): Promise<LeadResult> {
 }
 
 export function isValidPhone(phone: string): boolean {
-  return /^\d{9}$/.test(phone);
+  return /^9\d{8}$/.test(phone) && !/^(\d)\1{8}$/.test(phone);
 }

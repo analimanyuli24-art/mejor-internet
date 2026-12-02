@@ -161,41 +161,9 @@ function HeroLeadForm() {
           </div>,
           document.body
         )}
+        {/* ErrorModal ya usa createPortal internamente; no envolverlo en otro portal para evitar modales duplicados */}
 
-      {failed &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
-            onClick={handleCloseError}
-          >
-            <div
-              role="alert"
-              className="relative w-full max-w-[340px] animate-[modal-in_0.3s_ease-out] rounded-[28px] bg-dark px-6 pb-7 pt-9 text-center text-white md:max-w-[460px] md:px-10 md:pb-9 md:pt-11"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={handleCloseError}
-                aria-label="Cerrar"
-                className="absolute right-4 top-3 text-xl leading-none text-white/70 hover:text-white md:right-5 md:top-4 md:text-2xl"
-              >
-                ✕
-              </button>
-
-             <ErrorModal isOpen={failed} onClose={() => setFailed(false)} />
-
-
-              <button
-                type="button"
-                onClick={handleCloseError}
-                className="mt-5 rounded-full bg-white px-8 py-2 text-sm font-bold text-[#1a0b33] transition active:scale-95 md:text-base"
-              >
-                Reintentar
-              </button>
-            </div>
-          </div>,
-          document.body
-        )}
+      <ErrorModal isOpen={failed} onClose={handleCloseError} />
     </>
   );
 }
