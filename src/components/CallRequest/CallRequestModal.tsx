@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { sendLead, isValidPhone } from '../../services/leadService';
+import { isValidPhone } from '../../services/leadService';
 import Button from '../ui/Button';
 import SuccessMessage from './SuccessMessage';
 import LegalLinks from '../legal/LegalLinks';
-import {getDisplayPhone,getPhoneLink,} from '../../services/contactPhone';
+import { useLanding } from '../../context/useLanding';
 import { trackFormSubmit } from '../../services/tracking';
 import ErrorModal from './ErrorModal';
 
@@ -16,6 +16,7 @@ interface CallRequestModalProps {
 const formatPhoneInput = (digits: string) => digits.replace(/(\d{3})(?=\d)/g, '$1 ');
 
 function CallRequestModal({ isOpen, planId, onClose }: CallRequestModalProps) {
+  const { config } = useLanding();
   const [phone, setPhone] = useState('');
   const [accepted, setAccepted] = useState(false);
   const [error, setError] = useState('');
@@ -40,7 +41,7 @@ function CallRequestModal({ isOpen, planId, onClose }: CallRequestModalProps) {
     navigator.vibrate?.(50);
     setLoading(true);
     try {
-      const result = await sendLead({ phone, acceptedPrivacy: accepted, source: 'plan-modal', planId });
+      const result = await config.submitLead({ phone, acceptedPrivacy: accepted, source: 'plan-modal', planId });
       
       if (result.ok) {
         // EVENTO TRAS RESPUESTA EXITOSA DE LA API
@@ -160,8 +161,8 @@ function CallRequestModal({ isOpen, planId, onClose }: CallRequestModalProps) {
               </p>
               <p className="px-3 pt-2 text-[10px] leading-snug md:pt-3 md:text-[15px] lg:pb-1 lg:pt-2 lg:text-[13px]">
                 Llámanos al{' '}
-                <a href={getPhoneLink()} className="font-bold underline">
-                  {getDisplayPhone()}
+                <a href={config.getPhoneLink()} className="font-bold underline">
+                  {config.getDisplayPhone()}
                 </a>{' '}
                 <br className="hidden lg:block" />{' '}
                 nuestros asesores te atenderá con gusto.

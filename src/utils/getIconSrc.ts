@@ -1,13 +1,20 @@
-// BUSCA IMÁGENES en src/assets/icons/ (planes y ventajas)
-// y en src/assets/logos/ (logos de canales)
+// BUSCA IMÁGENES en src/assets/icons/ (planes y ventajas),
+// en src/assets/logos/ (logos de canales)
+// y en src/assets/images/ (banners y recursos visuales).
 
-const icons = import.meta.glob("../assets/icons/*.{png,svg,jpg,webp}", {
+const icons = import.meta.glob("../assets/icons/*.{png,svg,jpg,jpeg,webp}", {
   eager: true,
   query: "?url",
   import: "default",
 }) as Record<string, string>;
 
-const logos = import.meta.glob("../assets/logos/*.{png,svg,jpg,webp}", {
+const logos = import.meta.glob("../assets/logos/*.{png,svg,jpg,jpeg,webp}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+const images = import.meta.glob("../assets/images/hero-*.{png,svg,jpg,jpeg,webp}", {
   eager: true,
   query: "?url",
   import: "default",
@@ -32,4 +39,8 @@ export function getIconSrc(name: string) {
 
 export function getLogoSrc(name: string) {
   return findSrc(icons, name) ?? findSrc(logos, name);
+}
+
+export function getImageSrc(name: string) {
+  return findSrc(images, name);
 }

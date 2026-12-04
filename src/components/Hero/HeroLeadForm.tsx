@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { sendLead, isValidPhone } from '../../services/leadService';
+import { isValidPhone } from '../../services/leadService';
 import SuccessMessage from '../CallRequest/SuccessMessage';
 import LegalLinks from '../legal/LegalLinks';
 import botonSolicitar from '../../assets/images/badge-movil1.png';
-import {getDisplayPhone,getPhoneLink,} from '../../services/contactPhone';
+import { useLanding } from '../../context/useLanding';
 import { trackFormSubmit } from '../../services/tracking';
 import ErrorModal from '../CallRequest/ErrorModal';
 
 function HeroLeadForm() {
+  const { config } = useLanding();
   const [phone, setPhone] = useState('');
   const [accepted, setAccepted] = useState(false);
   const [error, setError] = useState('');
@@ -30,7 +31,7 @@ function HeroLeadForm() {
     navigator.vibrate?.(50);
     setLoading(true);
     try {
-      const result = await sendLead({ phone, acceptedPrivacy: accepted, source: 'hero' });
+      const result = await config.submitLead({ phone, acceptedPrivacy: accepted, source: 'hero' });
       
       if (result.ok) {
         // AQUÍ SE DISPARA EL EVENTO PERSONALIZADO TRAS LA CONFIRMACIÓN DE LA API
@@ -127,8 +128,8 @@ function HeroLeadForm() {
 
           <p className="px-3 pt-2 text-[10px] leading-snug md:pt-[0.5vw] md:text-[0.9vw] md:max-lg:pt-[0.3vw] md:max-lg:text-[0.7vw] lg:pt-[0.5vw] lg:text-[0.9vw]">
             Llámanos al{' '}
-            <a href={getPhoneLink()} className="font-bold underline">
-              {getDisplayPhone()}
+            <a href={config.getPhoneLink()} className="font-bold underline">
+              {config.getDisplayPhone()}
             </a>{' '}
             y uno de
             <br className="hidden lg:block" />{' '}

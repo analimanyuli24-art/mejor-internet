@@ -2,7 +2,8 @@ import { useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { legalDocs, type LegalKey } from '../../data/legalData';
 import footerLogo from '../../assets/logos/logo-mejor-internet-white.png';
-import { sendLead, isValidPhone } from '../../services/leadService';
+import { isValidPhone } from '../../services/leadService';
+import { useLanding } from '../../context/useLanding';
 import LegalModal from './LegalModal';
 import { trackFormSubmit } from '../../services/tracking';
 import ErrorModal from '../CallRequest/ErrorModal';
@@ -11,6 +12,7 @@ import LegalLinks from '../legal/LegalLinks';
 import iconoIsotipo from '../../assets/icons/icono-isotipo.png';
 
 function Footer() {
+  const { config } = useLanding();
   const [phone, setPhone] = useState('');
   const [accepted, setAccepted] = useState(false);
   const [sent, setSent] = useState(false);
@@ -25,7 +27,7 @@ function Footer() {
 
     setLoading(true);
     try {
-      const result = await sendLead({ phone, acceptedPrivacy: accepted, source: 'footer' });
+      const result = await config.submitLead({ phone, acceptedPrivacy: accepted, source: 'footer' });
       if (result.ok) {
         trackFormSubmit('footer');
         setSent(true);

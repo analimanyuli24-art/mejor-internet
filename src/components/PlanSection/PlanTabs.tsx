@@ -1,5 +1,4 @@
-import type { PlanTab } from '../../data/plansData';
-import type { PlanCategory } from '../../types/content.types';
+import type { PlanCategory, PlanTab } from '../../types/content.types';
 
 interface PlanTabsProps {
   tabs: PlanTab[];

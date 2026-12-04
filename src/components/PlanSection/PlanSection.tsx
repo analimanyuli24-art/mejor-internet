@@ -1,17 +1,30 @@
 import { useState } from "react";
-import { plansTabs } from "../../data/plansData";
-import type { PlanCategory } from "../../types/content.types";
+import type { LandingVariant } from "../../landings/types";
+import type { PlanCategory, PlanTab } from "../../types/content.types";
 import PlanTabs from "./PlanTabs";
 import PlanCard from "./PlanCard";
 
-function PlanSection() {
-  const [activeId, setActiveId] = useState<PlanCategory>(plansTabs[0].id);
+interface PlanSectionProps {
+  variant: LandingVariant;
+  tabs: PlanTab[];
+}
+
+function PlanSection({ variant, tabs }: PlanSectionProps) {
+  const [prevVariant, setPrevVariant] = useState<LandingVariant>(variant);
+  const [activeId, setActiveId] = useState<PlanCategory>(tabs[0].id);
   const [cardIndex, setCardIndex] = useState(0);
-  const activeTab =
-    plansTabs.find((tab) => tab.id === activeId) ?? plansTabs[0];
+
+  if (variant !== prevVariant) {
+    setPrevVariant(variant);
+    setActiveId(tabs[0].id);
+    setCardIndex(0);
+  }
+
+  const activeTab = tabs.find((tab) => tab.id === activeId) ?? tabs[0];
   const total = activeTab.plans.length;
 
   const handleTab = (id: PlanCategory) => {
+    if (id === activeTab.id) return;
     setActiveId(id);
     setCardIndex(0);
   };
@@ -26,11 +39,11 @@ function PlanSection() {
       </h2>
 
       <div className="mt-6 flex justify-center md:mt-[2.1vw]">
-        <PlanTabs tabs={plansTabs} activeId={activeId} onChange={handleTab} />
+        <PlanTabs tabs={tabs} activeId={activeTab.id} onChange={handleTab} />
       </div>
 
-      <div key={activeTab.id} className="relative mt-8 md:mt-[3.5vw]">
-        <div className="grid grid-cols-1 auto-rows-fr gap-6 animate-[modal-in_0.4s_ease-out] md:grid-cols-3 md:gap-[min(1.5vw,20px)] lg:grid-cols-[repeat(3,490px)] lg:justify-center lg:gap-[60px] pointer-coarse:lg:grid-cols-[repeat(3,minmax(0,1fr))]! pointer-coarse:lg:gap-[min(2vw,32px)]!">
+      <div className="relative mt-8 md:mt-[3.5vw]">
+        <div className="grid grid-cols-1 auto-rows-fr gap-6 md:grid-cols-3 md:gap-[min(1.5vw,20px)] lg:grid-cols-[repeat(3,490px)] lg:justify-center lg:gap-[60px] pointer-coarse:lg:grid-cols-[repeat(3,minmax(0,1fr))]! pointer-coarse:lg:gap-[min(2vw,32px)]!">
           {activeTab.plans.map((plan, index) => (
             <div
               key={plan.id}

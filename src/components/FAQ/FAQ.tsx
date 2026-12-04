@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { faqData } from '../../data/faqData';
+import type { FAQItem as FAQItemData } from '../../types/content.types';
 import FAQItem from './FAQItem';
 
-function FAQ() {
+interface FAQProps {
+  items: FAQItemData[];
+}
+
+function FAQ({ items }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -11,7 +15,7 @@ function FAQ() {
         RESOLVEMOS TUS DUDAS
       </h2>
       <div className="mx-auto mt-6 max-w-3xl md:mt-8 md:max-w-4xl lg:max-w-5xl">
-        {faqData.map((item, index) => (
+        {items.map((item, index) => (
           <FAQItem
             key={item.question}
             item={item}
