@@ -19,7 +19,8 @@ export const movilHeroData: {
   promoCard: HeroPromoCardData;
 } = {
   image: heroMovilImage,
-  imageClassName: "object-cover object-[66%_18%] md:object-[58%_20%]",
+  imageClassName:
+    "object-cover max-md:top-[68px] max-md:h-[calc(100%-68px)] max-md:object-[80%_50%] max-md:scale-[1.38] max-md:origin-[72%_90%] md:object-center md:scale-[1.22] md:origin-[100%_67%]",
   title: ["Más Fibra,", "Más Móvil,", "Más Ahorro"],
   subtitleLines: [
     "Accede a tarifas preferenciales y",

@@ -52,6 +52,16 @@
   50% { opacity: 0.35; }
 }
 
+/* Pulso morado suave para el botón flotante de llamada en celular */
+@keyframes pulse-call {
+  0%, 100% {
+    box-shadow: 0 4px 16px rgba(138, 56, 245, 0.45), 0 0 0 0 rgba(138, 56, 245, 0.42);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(138, 56, 245, 0.62), 0 0 0 9px rgba(138, 56, 245, 0);
+  }
+}
+
 /* Entrada del modal */
 @keyframes modal-in {
   from { opacity: 0; transform: scale(0.96) translateY(8px); }

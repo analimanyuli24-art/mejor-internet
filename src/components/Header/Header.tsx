@@ -87,7 +87,7 @@ function Header() {
                       strokeWidth={isActive ? 2.2 : 1.8}
                       aria-hidden="true"
                     />
-                    <span className="flex flex-col text-[10px] leading-[1.08] sm:text-[11px] md:text-[clamp(11px,0.95vw,16px)] lg:flex-row lg:gap-1 lg:whitespace-nowrap">
+                    <span className="flex flex-col text-center text-[10px] leading-[1.08] sm:text-[11px] md:text-[clamp(11px,0.95vw,16px)]">
                       <span>{item.line1}</span>
                       <span>{item.line2}</span>
                     </span>

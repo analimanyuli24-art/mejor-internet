@@ -16,7 +16,7 @@ export const hogarHeroData: {
 } = {
   image: heroImage,
   imageClassName:
-    "object-cover object-[center_40%] max-md:-top-[20px] max-md:h-[calc(100%+20px)]",
+    "object-cover max-md:top-[68px] max-md:h-[calc(100%-68px)] max-md:object-[36%_50%] max-md:scale-[1.44] max-md:origin-[42%_74%] md:object-[center_40%]",
   title: ["Más Fibra,", "Más Móvil,", "Más Ahorro"],
   subtitleLines: [
     "Accede a tarifas exclusivas de internet",
@@ -26,7 +26,7 @@ export const hogarHeroData: {
   promoCard: {
     icon: "home",
     label: "INTERNET",
-    priceInt: "S/59",
+    priceInt: "S/54",
     priceDec: ".90",
     unit: "mes",
     highlight: "300 MBPS DE VELOCIDAD",

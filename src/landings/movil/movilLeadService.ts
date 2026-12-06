@@ -13,7 +13,7 @@ export const getMovilDisplayPhone = (): string =>
   MOVIL_CONTACT.display.trim() || getDisplayPhone();
 
 export const getMovilPhoneLink = (): string => {
-  const tel = MOVIL_CONTACT.tel.trim();
+  const tel = MOVIL_CONTACT.tel.replace(/\D/g, "");
   return tel ? `tel:${tel}` : getPhoneLink();
 };
 

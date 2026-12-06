@@ -1,13 +1,12 @@
 import type { AdvantageData } from "../../types/content.types";
 
-// Guarda el ícono de Portabilidad Rápida en: src/assets/icons/icono-portabilidad.png (o .svg / .webp)
 export const movilAdvantagesData: AdvantageData[] = [
   {
     id: "portabilidad-rapida",
     title: "Portabilidad Rápida",
     description:
       "Cámbiate conservando tu mismo número de forma rápida y sin complicaciones.",
-    iconKey: "icono-portabilidad",
+    iconKey: "icono-4",
   },
   {
     id: "cobertura-5g",

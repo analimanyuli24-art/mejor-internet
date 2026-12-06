@@ -13,9 +13,9 @@
 // ============================================================================
 
 export const MOVIL_CONTACT = {
-  /** Número visible en pantalla (ej. "01 7012099") */
+  /** Número visible en pantalla (ej. "(01) 7012099") */
   display: "",
-  /** Número para el enlace tel: en formato internacional (ej. "+5117012099") */
+  /** Número para el enlace tel: solo dígitos locales sin +51 (ej. "017012099") */
   tel: "",
 } as const;
 

@@ -9,26 +9,26 @@ interface HeroProps {
 function Hero({ hero }: HeroProps) {
   return (
     <div className="bg-white md:pb-[0.6vw]">
-      <section className="relative isolate flex aspect-[1919/820] max-md:aspect-auto max-md:min-h-[265px] w-full flex-col justify-center overflow-hidden rounded-b-[24px] px-[4%] text-white shadow-[0_6px_10px_rgba(0,0,0,0.25)] md:rounded-b-[2.1vw] md:px-0 md:shadow-none">
+      <section className="relative isolate flex aspect-[1919/820] max-md:aspect-auto max-md:min-h-[265px] max-md:justify-start w-full flex-col justify-center overflow-hidden rounded-b-[24px] px-[4%] text-white shadow-[0_6px_10px_rgba(0,0,0,0.25)] md:rounded-b-[2.1vw] md:px-0 md:shadow-none">
         <img
           src={hero.image}
           alt=""
           aria-hidden="true"
           className={`absolute inset-0 -z-10 h-full w-full ${hero.imageClassName}`}
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/60 via-black/15 to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/35 via-black/10 to-transparent md:from-black/60 md:via-black/15 md:to-transparent" />
 
-        <div className="flex items-center justify-between gap-[clamp(8px,2.5vw,24px)] max-md:pt-[76px] max-md:pb-4 md:grid md:flex-1 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-stretch md:gap-[1.7vw] md:px-[4.3%] md:py-[3%] lg:gap-[2vw]">
+        <div className="flex items-start justify-between gap-[clamp(8px,2.5vw,24px)] max-md:pt-[78px] max-md:pb-4 md:grid md:flex-1 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-stretch md:gap-[1.7vw] md:px-[4.3%] md:py-[3%] lg:gap-[2vw]">
           {/* COLUMNA IZQUIERDA: título, subtítulo y pill */}
-          <div className="min-w-0 flex-1 pt-0 max-md:-mt-[6px] md:flex-none md:self-start md:pt-[10vw] md:translate-x-[2%] lg:pt-[20%]">
-            <h1 className="text-[clamp(26px,6vw,48px)] leading-[0.95] font-semibold drop-shadow-[0_4px_14px_rgba(0,0,0,0.35)] md:text-[4.1vw] lg:text-[6.0vw] md:leading-[0.92]">
+          <div className="min-w-0 flex-1 max-md:pt-6 md:flex-none md:self-start md:pt-[10vw] md:translate-x-[2%] lg:pt-[20%]">
+            <h1 className="text-[clamp(24px,5.8vw,38px)] leading-[0.95] font-semibold drop-shadow-[0_4px_14px_rgba(0,0,0,0.35)] md:text-[4.1vw] lg:text-[6.0vw] md:leading-[0.92]">
               {hero.title.map((line) => (
                 <span key={line} className="block whitespace-nowrap">
                   {line}
                 </span>
               ))}
             </h1>
-            <p className="mt-[clamp(4px,1.5vw,12px)] text-[clamp(9px,2.5vw,18px)] leading-snug md:mt-[1.5vw] md:text-[1.55vw]">
+            <p className="mt-[clamp(4px,1.5vw,12px)] text-[clamp(9px,2.4vw,16px)] leading-snug drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)] md:mt-[1.5vw] md:text-[1.55vw] md:drop-shadow-none">
               {hero.subtitleLines.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -42,7 +42,7 @@ function Hero({ hero }: HeroProps) {
           </div>
 
           {/* TARJETA PROMOCIONAL EN CELULAR */}
-          <div className="shrink-0 self-start pt-1 md:hidden">
+          <div className="shrink-0 self-start md:hidden">
             <HeroPromoCard promo={hero.promoCard} compact />
           </div>
 
