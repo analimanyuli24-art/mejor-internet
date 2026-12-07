@@ -26,7 +26,7 @@ export const hogarHeroData: {
   promoCard: {
     icon: "home",
     label: "INTERNET",
-    priceInt: "S/54",
+    priceInt: "S/59",
     priceDec: ".90",
     unit: "mes",
     highlight: "300 MBPS DE VELOCIDAD",
